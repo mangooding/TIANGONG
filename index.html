@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>天宫·三十三天　TIANGONG / THE THIRTY-THREE HEAVENS</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#080f13;--paper:#ede5d4;--gold:#ddc08c;--ash:#a6b3b6;--line:#ffffff20;--seal:#c0543a;--serif:STZhongsong,"Songti SC","Noto Serif CJK SC",SimSun,serif;--latin:"Times New Roman",Times,serif;font:14px/1.6 "Microsoft YaHei","PingFang SC",sans-serif}
+body{margin:0;background:radial-gradient(ellipse 85% 66% at 50% 12%,#1d343c 0,transparent 80%),var(--ink);color:var(--paper)}
+button,a{color:inherit;-webkit-tap-highlight-color:transparent}
+button{border:0;background:transparent;padding:0;margin:0;font:inherit;cursor:pointer}
+a{text-decoration:none}
+button:hover,a:hover{color:var(--gold)}
+:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+svg{vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.frame{width:min(94%,1660px);margin:auto}
+.rail{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{min-height:78px}
+.brand,.controls,.switch,.info,.link,.group{display:flex;align-items:center}
+.brand{gap:16px}
+.seal{width:40px;color:var(--gold)}
+h1,h2,p,figure{margin:0}
+h1{font:normal 24px/1.35 var(--serif);letter-spacing:.19em}
+.latin{font:12px/1.5 var(--latin);letter-spacing:.18em;color:var(--gold)}
+.brand .latin{margin-left:4px;letter-spacing:.21em;font-size:11px}
+.controls{gap:24px}
+.switch{gap:15px;font:13px/30px Arial,sans-serif;font-variant-numeric:tabular-nums}
+.switch button{color:var(--ash);border-bottom:1px solid transparent}
+.switch button[aria-pressed="true"],.switch button:hover{color:var(--gold);border-color:var(--gold)}
+.link{gap:8px;letter-spacing:.08em;justify-content:center}
+.link svg{width:18px;height:18px}
+.controls .link{border-left:1px solid var(--line);padding-left:24px}
+.cinema{position:relative;isolation:isolate;background:#000;width:100%;box-shadow:0 20px 60px #0007}
+video{display:block;object-fit:contain;aspect-ratio:16/9;width:100%;max-height:max(340px,calc(100vh - 218px));max-height:max(340px,calc(100svh - 218px));background:black}
+video:fullscreen{max-height:none;height:100%;width:100%;object-fit:contain}
+#start{display:grid;place-items:center;position:absolute;left:50%;top:50%;translate:-50% -50%;width:clamp(56px,6vw,86px);aspect-ratio:1;border-radius:50%;border:1px solid #fff8db99;background:#0e0b085c;color:#fcf1d6;backdrop-filter:blur(4px);transition:background .3s,scale .3s}
+#start:hover{background:#0e0b08a6;scale:1.07}
+#start svg{width:31%;fill:currentColor;stroke:none;margin-left:5%}
+[hidden]{display:none!important}
+#notice{padding:10px;color:#ffbe96}
+.bar{height:53px;color:var(--ash);font-size:13px}
+.info,.group{gap:18px}
+.info button{gap:12px;color:var(--paper);letter-spacing:.1em;font:16px var(--serif)}
+.info button:hover{color:var(--gold)}
+.tick{width:6px;height:6px;border-radius:50%;background:var(--seal);box-shadow:0 0 10px #db7a4055}
+time,.index{font:12px/1.5 Arial,sans-serif;letter-spacing:.075em;font-variant-numeric:tabular-nums}
+.small{font-size:12px}
+#chapters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+#chapters button{display:flex;align-items:center;gap:14px;border-top:1px solid #ffffff2b;padding:16px 6px 16px 0;color:var(--ash);position:relative;text-align:left}
+#chapters button:is(:hover,[aria-current]){color:var(--gold);border-color:var(--gold)}
+#chapters b{font:18px/1.3 var(--serif);letter-spacing:.18em}
+#chapters time{opacity:.8}
+article{margin:56px auto 0;max-width:1180px;padding:28px 0 44px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.65fr;gap:44px}
+h2{font:normal 24px/1.7 var(--serif);letter-spacing:.1em}
+article .latin{display:block;margin-top:9px}
+.note{line-height:2.14;letter-spacing:.05em;color:#c0bdb5}
+.note p+p{margin-top:14px}
+footer{padding:24px 0 40px;border-top:1px solid var(--line);color:var(--ash);font-size:13px}
+footer .group{flex-wrap:wrap;gap:9px 24px}
+footer a:after{content:" ↗";font-size:10px;color:var(--gold)}
+dialog{padding:0;color:inherit;width:min(1460px,96vw);max-width:none;max-height:95vh;max-height:95svh;background:#0e1b21;border:1px solid var(--line);overscroll-behavior:contain}
+dialog::backdrop{background:#050606ed}
+body:has(dialog[open]){overflow:hidden}
+.head{padding:14px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0e1b21;z-index:3}
+.head h2{font-size:20px}
+.head button,.icon{display:grid;place-items:center;width:36px;height:36px}
+.head svg,.icon svg{width:23px;height:23px}
+.book{display:grid;grid-template-columns:minmax(0,1fr) 285px}
+figure{padding:20px 24px;min-width:0}
+.image{display:grid;place-items:center;background:#060d10;aspect-ratio:16/9;max-height:calc(95vh - 298px);max-height:max(210px,calc(95svh - 298px));width:100%;overflow:hidden}
+#plate{width:100%;height:100%;object-fit:contain;min-height:0}
+figcaption{padding:16px 0 0}
+.caption{font:21px var(--serif);letter-spacing:.12em}
+#desc{margin:10px 0 20px;min-height:1.8em;line-height:1.8;color:#c3bbaa}
+.jump{border:1px solid #ddc08c80;padding:8px 15px;color:var(--gold)}
+.jump:hover{background:var(--gold);color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;overflow:auto;max-height:calc(95vh - 70px);max-height:calc(95svh - 70px);align-content:start;border-left:1px solid var(--line);padding:15px 14px;scrollbar-color:#6d6250 transparent;scrollbar-width:thin}
+.grid button{padding:8px 4px;font:16px var(--serif);text-align:left;color:#c8c3b9;white-space:nowrap}
+.index{display:inline-block;color:#a29984;margin-right:12px;font-size:11px}
+.grid button:is([aria-current],:hover){color:var(--gold);background:#ddc08c12}
+.grid h3{grid-column:1/-1;font-size:12px;letter-spacing:.18em;color:var(--gold);padding:10px 0 6px;font-weight:400;margin:5px 0 0;border-top:1px solid var(--line)}
+.grid h3:first-child{border:0;margin:0;padding-top:2px}
+@media(max-width:1100px){.brand .latin{display:none}#chapters button{gap:9px}#chapters b{font-size:16px;letter-spacing:.12em}.book{grid-template-columns:minmax(0,1fr) 234px}.grid{padding:14px 9px}.caption{font-size:18px}}
+@media(max-width:830px){
+ header{min-height:66px}.brand{gap:9px}.seal{width:30px}h1{font-size:20px}
+ .controls{gap:15px}.controls .link{padding-left:14px}.keys{display:none}
+ #chapters button{flex-direction:column;align-items:flex-start;padding:12px 0}#chapters time{font-size:10px}
+ article{grid-template-columns:1fr;gap:16px;margin-top:30px;padding-bottom:28px}footer.rail{flex-direction:column;align-items:flex-start}
+ .book{display:block}.grid{border-top:1px solid var(--line);border-left:0;grid-template-columns:repeat(4,1fr);max-height:none;padding:16px}.image{max-height:none}figure{padding:16px}.head{padding:8px 16px}
+}
+@media(max-width:580px){
+ .frame{width:93%}.rail,.group,.info{gap:10px}.brand{gap:7px}.seal{width:26px}h1{font-size:18px;letter-spacing:.09em}.switch{gap:10px;font-size:12px}.controls{gap:10px}.controls .link{font-size:12px;padding-left:10px}.controls svg{display:none}
+ .cinema{margin:0 -3.76%;width:107.52%}.bar{font-size:12px}.bar .latin{font-size:11px}.info button{font-size:14px;gap:7px}#chapters{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 7px}#chapters button{flex-direction:row;align-items:center;gap:7px}#chapters b{font-size:15px;letter-spacing:.07em}
+ h2{font-size:21px}.grid{grid-template-columns:repeat(3,1fr);padding:12px}.grid button{font-size:15px}.index{margin-right:7px}.caption{font-size:17px}.caption .index{display:none}#desc{font-size:13px}.jump{padding:7px 9px}figcaption .link{font-size:13px}figcaption .rail{gap:5px}.small{font-size:11px}
+}
+@media(max-width:400px){.seal,.tick,.bar .index{display:none}#chapters time{letter-spacing:0}.grid{grid-template-columns:repeat(2,1fr)}.caption{font-size:16px}.icon{width:28px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.frame{width:min(93%,1660px)}
+header{min-height:80px}.brand{gap:14px}
+.brand .latin{border-left:1px solid var(--line);padding-left:20px;letter-spacing:.2em;color:#b8aaa0}
+h1{font-size:25px;letter-spacing:.16em}.controls .link{color:var(--paper)}.controls .link:hover{color:var(--gold)}
+.cinema{position:relative;overflow:hidden;background-color:#030507;box-shadow:0 18px 50px #02050655}
+.cinema.opening video{object-fit:cover;object-position:50% 30%;cursor:pointer}
+.cinema.opening:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#060b1233,transparent 24%);box-shadow:inset 0 0 0 1px #f4d5a41a}
+#start{z-index:1;backdrop-filter:blur(6px);background:#18150f72;outline:1px solid #ffdfab44;outline-offset:6px}
+#start:focus-visible{outline-color:var(--gold)}
+video{max-height:max(340px,calc(100svh - 228px))}
+video:fullscreen{max-height:none}
+.bar{height:55px}
+#chapters{gap:14px}
+#chapters button{padding:14px 0;gap:12px;white-space:nowrap}
+#chapters button img{width:min(42%,100px);height:auto;object-fit:cover;aspect-ratio:16/9;opacity:.74;transition:opacity .2s}
+#chapters button:is(:hover,[aria-current]) img{opacity:1}
+#chapters button span{display:grid;gap:5px}
+#chapters button b{font:16px/1.32 var(--serif);letter-spacing:.07em}
+#chapters button time{font:11px Arial;letter-spacing:.09em}
+.grid button{padding:8px 3px;font-size:15px}
+.grid .index{margin-right:8px}
+.grid button:last-child{grid-column:1/-1}
+.note{font-family:var(--serif);font-size:16px;color:#c6c9c8}
+@media(max-width:1100px){#chapters{gap:8px}#chapters button{gap:7px}#chapters button b{font-size:14px}.grid .index{margin-right:6px}}
+@media(max-width:830px){
+ header{min-height:66px}.brand{gap:9px}h1{font-size:20px}
+ #chapters button{flex-direction:row}#chapters{grid-template-columns:repeat(3,1fr);gap:0 12px}#chapters button img{width:42%}
+ .grid button:last-child{grid-column:auto}
+}
+@media(max-width:580px){
+ .frame{width:93%}h1{font-size:18px;letter-spacing:.06em}.brand{gap:6px}
+ #chapters{gap:0 9px}#chapters button{padding:10px 0;gap:7px}#chapters button img{width:34%;height:36px}
+ #chapters button b{font-size:14px;letter-spacing:0}#chapters button time{font-size:10px}
+ .bar{height:48px}.bar .latin{display:none}.bar time{font-size:11px;letter-spacing:.015em}
+ .caption{font-size:16px;letter-spacing:.025em}.info button{font-size:14px;letter-spacing:0}
+ .grid button{font-size:14px}.grid button:last-child{grid-column:1/-1}
+ .note{font-size:15px}
+}
+@media(max-width:390px){#chapters button img{width:31%}.info svg{display:none}.caption{font-size:15px}.head h2{font-size:17px}}
+@media(max-width:350px){.info button{font-size:12px}#chapters button img{display:none}.controls{gap:6px}.switch{gap:6px}h1{font-size:16px}}
+</style>
+</head>
+<body>
+<main class="frame">
+  <header class="rail">
+    <div class="brand">
+      <svg class="seal" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" stroke-width="1.1"/>
+        <path d="M5 30h12c5 0 5-6 1-6-2 0-3 2-2 3m27 3H31c-5 0-5-6-1-6 2 0 3 2 2 3M9 34h30M15 38h18M7 22q9 0 17-11 8 11 17 11H7m5-4q6-1 12-8 6 7 12 8M24 8v3m0 12v8"/>
+        <circle cx="24" cy="7.5" r="1.75" stroke="none" fill="#e07148"/>
+      </svg>
+      <h1>天宫·三十三天</h1><span class="latin" lang="en">TIANGONG　/　THE THIRTY-THREE HEAVENS</span>
+    </div>
+    <div class="controls">
+      <div class="switch" role="group" aria-label="影片清晰度">
+        <button aria-pressed="true" data-mode="HD" title="高清 1920 × 1080">1080p</button>
+        <button aria-pressed="false" data-mode="4K" title="超高清 3840 × 2160">4K</button>
+      </div>
+      <button class="link" id="catalog" aria-haspopup="dialog"><svg viewBox="0 0 22 22"><path d="M2 2h7v7H2zM13 2h7v7h-7zM2 13h7v7H2zM13 13h7v7h-7z"/></svg>逐镜图录</button>
+    </div>
+  </header>
+  <div class="cinema opening" id="cinema">
+    <video id="film" playsinline preload="metadata" poster="art/31.png" src="output/TIANGONG_HD.mp4" aria-label="天宫·三十三天 正片"></video>
+    <button type="button" id="start" aria-label="播放影片"><svg viewBox="0 0 24 24"><path d="M4 1L23 12 4 23Z"/></svg></button>
+  </div>
+  <p id="notice" role="alert" hidden></p>
+  <div class="rail bar">
+    <div class="info"><span class="tick"></span><button id="now" class="link" aria-haspopup="dialog" title="查看当前镜头原画"><span class="latin" id="current"></span><span id="name"></span><svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></button></div>
+    <div class="group"><span class="small keys">空格 播放或暂停　 ·　 ← → 逐镜　 ·　 F 全屏</span><time id="elapsed">00:00 / 01:36</time></div>
+  </div>
+  <nav aria-label="分章放映" id="chapters"></nav>
+  <article>
+    <div><h2>一炷香，能走多远？</h2><span class="latin">01′36″　/　24 FPS　/　STEREO</span></div>
+    <div class="note">
+      <p>檐下的香刚点燃。青烟攀上南天门，过天河，穿过一枚金针的针眼。织女把它牵上机杼，天边就有了晚霞。</p>
+      <p>雷部擂鼓，玉壶倾雨。人间盼了整整一季的甘霖，在天上只够打湿一颗桃。等那滴水落到琴弦上，广寒宫的雪已经积了一尺。</p>
+      <p>片中沿《度人经》所列的四方三十二天走一圈，再借《西游记》第五回的离恨天作最后一站。兜率宫里的一点炉火，恰好与人间的香头一样亮。</p>
+    </div>
+  </article>
+  <footer class="rail">
+    <div class="group"><a href="research/三十三天.md">天名与出处</a><a href="art/prompts.md">原画提示词</a><a href="audio/score.wav">配乐《一炷》</a><a href="README.md">项目说明</a></div>
+    <div class="group"><a download href="output/TIANGONG_HD.mp4">下载 1080p</a><a download href="output/TIANGONG_4K.mp4">下载 4K</a></div>
+  </footer>
+</main>
+<dialog id="book" aria-labelledby="heading">
+  <div class="head rail"><div class="group"><h2 id="heading">逐镜图录</h2><span class="latin" id="folio"></span></div><button id="close" aria-label="关闭图录" autofocus><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+  <div class="book">
+    <figure>
+      <a class="image" id="large" target="_blank" rel="noopener" title="在新窗口查看原画"><img id="plate" alt=""></a>
+      <figcaption>
+        <div class="rail">
+          <span class="caption" id="caption"></span>
+          <div class="group"><button id="prev" class="icon" aria-label="上一镜"><svg viewBox="0 0 24 24"><path d="M21 12H3l7-7m-7 7 7 7"/></svg></button><button id="next" class="icon" aria-label="下一镜"><svg viewBox="0 0 24 24"><path d="M3 12h18l-7-7m7 7-7 7"/></svg></button></div>
+        </div>
+        <p id="desc"></p>
+        <div class="rail"><div class="group"><a class="link" href="art/01.png" target="_blank" rel="noopener" id="raw">原画 ↗</a><a class="link" href="UHD/01.png" target="_blank" rel="noopener" id="uhd">无字 4K ↗</a></div><button class="jump" id="jump">从此镜播放</button></div>
+      </figcaption>
+    </figure>
+    <nav aria-label="镜头目录" class="grid" id="grid"></nav>
+  </div>
+</dialog>
+<script src="src/cut.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const film=$("film"),book=$("book"),pad=n=>String(n).padStart(2,"0");
+const clock=s=>pad(Math.floor(s/60))+":"+pad(Math.floor(s%60));
+const stamp=s=>clock(s)+(s%1?String(s%1).slice(1):"");
+const names=cut.map(row=>row.scene), starts=cut.map(row=>row.start);
+const legend=i=>cut[i].gate ? cut[i].gate+" · "+names[i] : names[i];
+const chapters=[[0,"燃香",1],[1,"东方八天",2],[9,"南方八天",10],[17,"西方八天",18],[25,"北方八天",26],[33,"离恨天",34]];
+const groups=new Map([[0,"序 · 人间"],[1,"东 · 八天"],[9,"南 · 八天"],[17,"西 · 八天"],[25,"北 · 八天"],[33,"离恨天与归程"]]);
+const notes=[
+ "殿里没人。香头亮了一下，窗格间的灰尘就有了影子。",
+ "守门人只把门推开一线，已够云海从脚下涌出来。",
+ "从桥上往下看，一叶小舟在星光里划开一条暗河。",
+ "白鹤掠过云面。它的翅尖比人更早碰到晨光。",
+ "木牍一块挨着一块。有人把最难开口的愿望，挂在了最高处。",
+ "一根红线过了针眼，捎走针尖上的一颗水珠。",
+ "织女把经线拉到日头底下。远在人间看，便是满天的霞。",
+ "铜环重重相套。日月交会的那一刹，观星人停下了笔。",
+ "云层正中有一座小岛。风围着它走，岛上的树叶却没动。",
+ "金乌从太阳里飞出来，城中万户的屋脊同时亮起。",
+ "木杵还差一寸就要碰到铜钟。群山在等第一声。",
+ "一匹马挣开了缰绳，身后的云就跟着跑起来。",
+ "擂鼓的人举起双手。那道闪电比鼓声先到人间。",
+ "雨龙睁眼。对面山头的一座小楼，刚好映进它的瞳仁。",
+ "天上倾斜一把壶，人间有了千百条溪流。",
+ "树下的人摊开手，想接住这一季最后一朵桃花。",
+ "桃尖坠着一滴水。水里那座倒悬的宫殿，已经摆好了酒席。",
+ "瑶池开宴，水面映出另一桌宾客。",
+ "山与山之间横着一座桥。桥上人过得慢，桥下水落得急。",
+ "风穿过殿堂，借舞者的两幅长袖显了形。",
+ "西王母以扇掩面。她在看席间哪一位迟来的客人？",
+ "扇上的凤鸟飞入斜阳，尾羽把天边的云染成了朱红。",
+ "群鹊只搭这一夜的桥。桥上那两个人倒不急着赶路。",
+ "弦上有水。指尖才碰了一下，露珠就一粒粒跳起来。",
+ "最后一声琴音散尽，碗里开出一朵昙花。",
+ "广寒宫前的雪上，只有一行小小的脚印。",
+ "从井底抬头，天上的星与楼里的灯，一圈圈向上接去。",
+ "风把一卷天书翻到了末页。背面空白，正好用来写一个愿望。",
+ "玉磬还悬在半空，先响起来的是系着它的那根红绳。",
+ "水面与天光接得太近。走到金环下，才看见自己的倒影。",
+ "群仙沿玉阶入朝。朝服远看如朱砂，落在一幅雪白的长卷上。",
+ "白龙盘柱。破晓时分，石鳞一片接一片地亮了。",
+ "凌霄殿中百官俯首。正中的日轮升到御座背后。",
+ "沿《西游记》第五回误入丹房的路，走过三十二天，来到老君炉前。",
+ "一截香灰落进炉里。窗外那束光还在原处。",
+ "殿外天将明。山上最后一盏灯，还亮着。"
+];
+const chapterButtons=[],tiles=[];
+let at=0,active=-1,selected=0,resume=false,queued=null,mode="HD",generation=0;
+function locate(seconds){let i=0;while(i+1<starts.length&&starts[i+1]<=seconds+.0001)i++;return i}
+function display(t){
+ at=locate(t);
+ $("elapsed").textContent=clock(t)+" / "+clock(runtime);
+ if(at===active)return;
+ active=at;
+ $("current").textContent=pad(at+1)+" / "+names.length;
+ $("name").textContent=legend(at);
+ chapterButtons.forEach((button,j)=>{
+  if(at>=chapters[j][0]&&at<(chapters[j+1]?.[0]??names.length))button.setAttribute("aria-current","step");
+  else button.removeAttribute("aria-current");
+ });
+}
+function alertFilm(msg){$("notice").textContent=msg;$("notice").hidden=!msg}
+function play(){
+ const token=generation;
+ film.play().catch(e=>{
+  if(token!==generation||e.name==="AbortError")return;
+  if(e.name==="NotAllowedError")$("start").hidden=false;
+  else alertFilm("影片暂时无法播放。请确认成片与页面位于同一工程内，或在右上角切换清晰度。");
+ });
+}
+function liftCurtain(){
+ $("cinema").classList.remove("opening");film.controls=true;$("start").hidden=true;
+}
+function jump(i,playNow=true){
+ liftCurtain();
+ const t=starts[Math.max(0,Math.min(i,starts.length-1))];
+ if(film.readyState>=1){queued=null;film.currentTime=t}
+ else queued=t;
+ display(t);if(playNow)play();else film.pause();
+}
+const quality=[...document.querySelectorAll("[data-mode]")];
+quality.forEach(b=>b.onclick=()=>{
+ const next=b.dataset.mode;
+ if(next===mode&&!film.error)return;
+ const running=!film.paused&&!film.ended;
+ queued=$("cinema").classList.contains("opening")?null:(film.ended?0:queued??film.currentTime);
+ mode=next;generation++;alertFilm("");
+ quality.forEach(q=>q.setAttribute("aria-pressed",String(q.dataset.mode===mode)));
+ film.src="output/TIANGONG_"+mode+".mp4";
+ film.load();if(running)play();
+});
+film.onloadedmetadata=()=>{
+ if(queued!==null){
+  film.currentTime=Math.min(queued,film.duration);queued=null;
+ }
+ display(film.currentTime);
+};
+film.ontimeupdate=()=>display(queued??film.currentTime);
+film.onplay=()=>{liftCurtain();alertFilm("")};
+film.onended=()=>{$("start").hidden=false};
+film.onerror=()=>alertFilm("未能打开影片。请检查 output 文件夹内的成片，或切换清晰度。");
+$("start").onclick=play;
+chapters.forEach(([i,n,still])=>{
+ const b=document.createElement("button");
+ b.innerHTML='<img alt="" width="80" height="45" src="art/'+pad(still)+'.png"><span><b>'+n+'</b><time>'+stamp(starts[i])+'</time></span>';
+ b.onclick=()=>jump(i);$("chapters").append(b);chapterButtons.push(b);
+});
+function choose(i,fromList=false){
+ selected=(i+names.length)%names.length;
+ const id=pad(selected+1),path="art/"+id+".png";
+ $("folio").textContent=id+" / "+names.length;
+ $("plate").alt=legend(selected)+" · 电影原画";
+ $("plate").src=path;
+ $("large").href=$("raw").href=path;
+ $("uhd").href="UHD/"+id+".png";
+ $("caption").textContent=legend(selected);
+ $("desc").textContent=notes[selected];
+ $("jump").textContent=stamp(starts[selected])+"　从此镜播放";
+ tiles.forEach((b,j)=>{if(j===selected)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
+ if(matchMedia("(max-width:830px)").matches){if(fromList||book.scrollTop)book.scrollTop=0}
+ else tiles[selected].scrollIntoView({block:"nearest"});
+}
+names.forEach((n,i)=>{
+ if(groups.has(i)){
+  const h=document.createElement("h3");
+  h.textContent=groups.get(i);$("grid").append(h);
+ }
+ const b=document.createElement("button");
+ b.innerHTML='<span class="index">'+pad(i+1)+'</span>'+n;
+ b.title=legend(i);b.onclick=()=>choose(i,true);tiles.push(b);$("grid").append(b);
+});
+$("catalog").onclick=$("now").onclick=()=>{
+ resume=!film.paused&&!film.ended;
+ film.pause();book.showModal();choose(at);
+};
+$("prev").onclick=()=>choose(selected-1);
+$("next").onclick=()=>choose(selected+1);
+$("close").onclick=()=>book.close();
+book.onclose=()=>{if(resume)play();resume=false};
+book.onclick=e=>{if(e.target===book&&e.clientX>=0){const r=book.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)book.close()}};
+$("jump").onclick=()=>{resume=false;book.close();jump(selected);film.scrollIntoView({block:"nearest"})};
+document.addEventListener("keydown",e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.defaultPrevented)return;
+ const direction=e.key==="ArrowLeft"?-1:e.key==="ArrowRight"?1:0;
+ if(book.open){if(direction){e.preventDefault();choose(selected+direction)}return}
+ if(e.target===film&&document.fullscreenElement)return;
+ if(direction){e.preventDefault();jump(at+direction,!film.paused);return}
+ if(e.code==="Space"&&!e.target.closest("a")){e.preventDefault();film.paused?play():film.pause()}
+ if(e.key.toLowerCase()==="f"&&!e.repeat){
+  if(film.requestFullscreen)film.requestFullscreen().catch(()=>{});
+  else if(film.webkitEnterFullscreen)film.webkitEnterFullscreen();
+ }
+});
+film.onseeked=()=>display(film.currentTime);
+film.addEventListener("click",()=>{if(!film.controls)play()});
+display(0);
+</script>
+</body>
+</html>
