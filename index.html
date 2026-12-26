@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<meta name="description" content="一炷香，能走多远？96 秒中国神话短片，穿过南天门、瑶池与凌霄殿，直到兜率宫。在线播放，附 36 镜图录。">
 <title>天宫·三十三天　TIANGONG / THE THIRTY-THREE HEAVENS</title>
 <style>
 *{box-sizing:border-box}
@@ -106,6 +107,9 @@ h1{font-size:25px;letter-spacing:.16em}.controls .link{color:var(--paper)}.contr
 .cinema.opening:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#060b1233,transparent 24%);box-shadow:inset 0 0 0 1px #f4d5a41a}
 #start{z-index:1;backdrop-filter:blur(6px);background:#18150f72;outline:1px solid #ffdfab44;outline-offset:6px}
 #start:focus-visible{outline-color:var(--gold)}
+#sound{position:absolute;top:clamp(10px,2vw,24px);right:clamp(10px,2vw,24px);z-index:2;display:flex;align-items:center;gap:8px;color:#ffeed1;background:#071014da;border:1px solid #ddc08c99;padding:8px 13px;border-radius:22px;font:14px var(--serif);letter-spacing:.08em}
+#sound svg{width:17px;height:17px}
+#sound:hover{background:#142129;border-color:var(--gold)}
 video{max-height:max(340px,calc(100svh - 228px))}
 video:fullscreen{max-height:none}
 .bar{height:55px}
@@ -161,6 +165,7 @@ video:fullscreen{max-height:none}
   <div class="cinema opening" id="cinema">
     <video id="film" playsinline preload="metadata" poster="art/31.png" src="output/TIANGONG_HD.mp4" aria-label="天宫·三十三天 正片"></video>
     <button type="button" id="start" aria-label="播放影片"><svg viewBox="0 0 24 24"><path d="M4 1L23 12 4 23Z"/></svg></button>
+    <button type="button" id="sound" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z M16 8a6 6 0 0 1 0 8 M19 5a10 10 0 0 1 0 14"/></svg>开启声音</button>
   </div>
   <p id="notice" role="alert" hidden></p>
   <div class="rail bar">
@@ -203,6 +208,7 @@ video:fullscreen{max-height:none}
 "use strict";
 const $ = id => document.getElementById(id);
 const film=$("film"),book=$("book"),pad=n=>String(n).padStart(2,"0");
+const online=document.documentElement.hasAttribute("data-pages");
 const clock=s=>pad(Math.floor(s/60))+":"+pad(Math.floor(s%60));
 const stamp=s=>clock(s)+(s%1?String(s%1).slice(1):"");
 const names=cut.map(row=>row.scene), starts=cut.map(row=>row.start);
@@ -263,12 +269,17 @@ function display(t){
  });
 }
 function alertFilm(msg){$("notice").textContent=msg;$("notice").hidden=!msg}
+function playbackError(){
+ $("start").hidden=false;
+ alertFilm(online?"影片加载失败。点播放重试，或在右上角切换清晰度。":"未能打开影片。请检查 output 文件夹内的成片，或切换清晰度。");
+}
 function play(){
  const token=generation;
+ if(film.error)film.load();
  film.play().catch(e=>{
   if(token!==generation||e.name==="AbortError")return;
   if(e.name==="NotAllowedError")$("start").hidden=false;
-  else alertFilm("影片暂时无法播放。请确认成片与页面位于同一工程内，或在右上角切换清晰度。");
+  else playbackError();
  });
 }
 function liftCurtain(){
@@ -299,13 +310,18 @@ film.onloadedmetadata=()=>{
  display(film.currentTime);
 };
 film.ontimeupdate=()=>display(queued??film.currentTime);
-film.onplay=()=>{liftCurtain();alertFilm("")};
-film.onended=()=>{$("start").hidden=false};
-film.onerror=()=>alertFilm("未能打开影片。请检查 output 文件夹内的成片，或切换清晰度。");
-$("start").onclick=play;
+function updateSound(){ $("sound").hidden=!online||!film.muted||film.ended||!film.controls }
+film.onvolumechange=updateSound;
+film.onplay=()=>{liftCurtain();alertFilm("");updateSound()};
+film.onended=()=>{$("start").hidden=false;updateSound()};
+film.onerror=playbackError;
+$("sound").onclick=()=>{film.muted=false;if(!film.volume)film.volume=1};
+function startFilm(){if(online)film.muted=false;play()}
+$("start").onclick=startFilm;
 chapters.forEach(([i,n,still])=>{
  const b=document.createElement("button");
- b.innerHTML='<img alt="" width="80" height="45" src="art/'+pad(still)+'.png"><span><b>'+n+'</b><time>'+stamp(starts[i])+'</time></span>';
+ const thumb=online?"thumb/"+pad(still)+".webp":"art/"+pad(still)+".png";
+ b.innerHTML='<img alt="" width="80" height="45" src="'+thumb+'"><span><b>'+n+'</b><time>'+stamp(starts[i])+'</time></span>';
  b.onclick=()=>jump(i);$("chapters").append(b);chapterButtons.push(b);
 });
 function choose(i,fromList=false){
@@ -313,9 +329,9 @@ function choose(i,fromList=false){
  const id=pad(selected+1),path="art/"+id+".png";
  $("folio").textContent=id+" / "+names.length;
  $("plate").alt=legend(selected)+" · 电影原画";
- $("plate").src=path;
+ $("plate").src=online?"preview/"+id+".webp":path;
  $("large").href=$("raw").href=path;
- $("uhd").href="UHD/"+id+".png";
+ $("uhd").href=online?"stills/"+id+".webp":"UHD/"+id+".png";
  $("caption").textContent=legend(selected);
  $("desc").textContent=notes[selected];
  $("jump").textContent=stamp(starts[selected])+"　从此镜播放";
@@ -348,15 +364,28 @@ document.addEventListener("keydown",e=>{
  if(book.open){if(direction){e.preventDefault();choose(selected+direction)}return}
  if(e.target===film&&document.fullscreenElement)return;
  if(direction){e.preventDefault();jump(at+direction,!film.paused);return}
- if(e.code==="Space"&&!e.target.closest("a")){e.preventDefault();film.paused?play():film.pause()}
+ if(e.code==="Space"&&!e.target.closest("a,#sound")){e.preventDefault();film.paused?play():film.pause()}
  if(e.key.toLowerCase()==="f"&&!e.repeat){
   if(film.requestFullscreen)film.requestFullscreen().catch(()=>{});
   else if(film.webkitEnterFullscreen)film.webkitEnterFullscreen();
  }
 });
 film.onseeked=()=>display(film.currentTime);
-film.addEventListener("click",()=>{if(!film.controls)play()});
+film.addEventListener("click",()=>{if(!film.controls)startFilm()});
 display(0);
+if(online){
+ if(film.error)playbackError();
+ else if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!navigator.connection?.saveData){
+  film.muted=true;
+  const token=generation;
+  film.play().catch(e=>{
+   if(token!==generation||e.name==="AbortError")return;
+   film.muted=false;
+   $("start").hidden=false;
+   if(e.name!=="NotAllowedError")playbackError();
+  });
+ }
+}
 </script>
 </body>
 </html>

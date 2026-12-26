@@ -4,6 +4,10 @@
 
 > 一炷香，能走多远？
 
+**[▶ 在线放映 · 直接观看《天宫·三十三天》](https://mangooding.github.io/TIANGONG/)**
+
+网页版默认播放 1080p，点「开启声音」听配乐，也可切换 4K。若浏览器限制自动播放，点封面即可开始。网页版为流式播放优化了码率，原版成片可在下方下载。
+
 [下载 1080p 成片](https://github.com/mangooding/TIANGONG/releases/download/v1.0.0/TIANGONG_HD.mp4)　·　[下载 4K 成片](https://github.com/mangooding/TIANGONG/releases/download/v1.0.0/TIANGONG_4K.mp4)　·　[工程源码与素材](https://github.com/mangooding/TIANGONG/archive/refs/tags/v1.0.0.zip)　·　[三十三天的出处](research/三十三天.md)
 
 ![群仙朝天](art/31.png)

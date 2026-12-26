@@ -1,5 +1,6 @@
 # Generated media, local render state and private continuation data
 /.lib/
+/_site/
 /.venv/
 /work/
 /output/*
