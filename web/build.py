@@ -14,7 +14,7 @@ DIGEST = "9386106d73614b1d5f259cac255a5cf60655ad91b58972f8e548e4a134036605"
 
 
 def assets():
-    for folder in ("src", "art", "stills", "preview", "thumb", "output"):
+    for folder in ("src", "art", "stills", "preview", "thumb", "output", "immortals"):
         (SITE / folder).mkdir(parents=True, exist_ok=True)
     page = (ROOT / "index.html").read_text(encoding="utf-8")
     replacements = {
@@ -31,7 +31,10 @@ def assets():
             raise ValueError(f"Missing player markup: {key}")
         page = page.replace(key, value)
     (SITE / "index.html").write_text(page, encoding="utf-8")
-    copyfile(ROOT / "src/cut.js", SITE / "src/cut.js")
+    for name in ("cut.js", "emperors.js", "residents.js"):
+        copyfile(ROOT / "src" / name, SITE / "src" / name)
+    for name in ("cards.js", "cards.css", *(f"atlas-{i}.webp" for i in range(1, 7))):
+        copyfile(ROOT / "immortals" / name, SITE / "immortals" / name)
     for n in range(1, 37):
         for folder, ext in (("art", "png"), ("stills", "webp")):
             name = f"{n:02d}.{ext}"

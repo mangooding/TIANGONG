@@ -8,6 +8,12 @@
 
 网页版默认播放 1080p，点「开启声音」听配乐，也可切换 4K。若浏览器限制自动播放，点封面即可开始。网页版为流式播放优化了码率，原版成片可在下方下载。
 
+**[诸天神仙录 · 33 天，72 张神仙卡](https://mangooding.github.io/TIANGONG/#immortals)**
+
+播放时点「神仙卡」查看当前天境，或在「逐镜图录」里选一镜进入。名录可按方位和天境浏览，也能搜索名字、别称和信物。打开卡片可查看同驻神仙、跳回对应镜头，在线版还可保存单张 PNG。
+
+四方三十二天的帝名据[《度人经》卷一](https://zh.wikisource.org/wiki/靈寶無量度人上品妙經/1)，离恨天的太上老君见[《西游记》第五回](https://zh.wikisource.org/zh-hant/西遊記/第005回)。其余 39 位按影片故事入驻。卡片中的信物、画像和小传均为艺术创作，图集使用 ImageGen 绘制。详见[天名与出处](research/三十三天.md)。
+
 [下载 1080p 成片](https://github.com/mangooding/TIANGONG/releases/download/v1.0.0/TIANGONG_HD.mp4)　·　[下载 4K 成片](https://github.com/mangooding/TIANGONG/releases/download/v1.0.0/TIANGONG_4K.mp4)　·　[工程源码与素材](https://github.com/mangooding/TIANGONG/archive/refs/tags/v1.0.0.zip)　·　[三十三天的出处](research/三十三天.md)
 
 ![群仙朝天](art/31.png)
@@ -67,6 +73,6 @@ python -B src/finish.py --check
 
 ## 许可与署名
 
-本项目的播放器 `index.html`、`src/` 中的程序和着色器按 [MIT 许可证](LICENSE) 开源。播放器和渲染器改编自 mangooding 的 [DIFU](https://github.com/mangooding/DIFU)，保留了原版权声明。
+本项目的播放器 `index.html`、`immortals/` 下的 JS 与 CSS、`src/` 中的程序和着色器按 [MIT 许可证](LICENSE) 开源。播放器和渲染器改编自 mangooding 的 [DIFU](https://github.com/mangooding/DIFU)，保留了原版权声明。
 
-影片、原画、字版、音乐和文字资料随项目公开，供观看、研究与复现。上述代码许可不延伸至这些素材。其他使用请联系 [mangooding](https://github.com/mangooding)。
+影片、原画、神仙卡画稿与小传、字版、音乐和文字资料随项目公开，供观看、研究与复现。上述代码许可不延伸至这些素材。其他使用请联系 [mangooding](https://github.com/mangooding)。

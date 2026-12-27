@@ -154,6 +154,7 @@ video:fullscreen{max-height:none}
 }
 @media(max-width:350px){#catalog .detail{display:none}}
 </style>
+<link rel="stylesheet" href="immortals/cards.css">
 </head>
 <body>
 <main class="frame">
@@ -183,9 +184,16 @@ video:fullscreen{max-height:none}
   <p id="notice" role="alert" hidden></p>
   <div class="rail bar">
     <div class="info"><span class="tick"></span><button id="now" class="link" aria-haspopup="dialog" title="查看当前镜头原画"><span class="latin" id="current"></span><span id="name"></span><svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></button></div>
-    <div class="group"><span class="small keys">空格 播放或暂停　 ·　 ← → 逐镜　 ·　 F 全屏</span><time id="elapsed">00:00 / 01:36</time></div>
+    <div class="group"><button id="sky-now" class="sky-link" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="14" height="18" rx="2"/><path d="m4 6-2 1 2 13M14 7q0 5 4 5-4 0-4 5 0-5-4-5 4 0 4-5Z"/></svg>神仙卡</button><span class="small keys">空格 播放或暂停　 ·　 ← → 逐镜　 ·　 F 全屏</span><time id="elapsed">00:00 / 01:36</time></div>
   </div>
   <nav aria-label="分章放映" id="chapters"></nav>
+  <section id="immortals" aria-labelledby="sky-title">
+    <div class="rail">
+      <div class="group"><h2 id="sky-title">诸天神仙录</h2><span>三十三天　七十二位</span></div>
+      <button class="sky-link" id="sky-all" aria-haspopup="dialog">全部神仙卡 <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="sky-grid" id="sky-featured"></div>
+  </section>
   <article>
     <div><h2>一炷香，能走多远？</h2><span class="latin">01′36″　/　24 FPS　/　STEREO</span></div>
     <div class="note">
@@ -210,10 +218,50 @@ video:fullscreen{max-height:none}
           <div class="group"><button id="prev" class="icon" aria-label="上一镜"><svg viewBox="0 0 24 24"><path d="M21 12H3l7-7m-7 7 7 7"/></svg></button><button id="next" class="icon" aria-label="下一镜"><svg viewBox="0 0 24 24"><path d="M3 12h18l-7-7m7 7-7 7"/></svg></button></div>
         </div>
         <p id="desc"></p>
+        <button id="sky-scene" class="sky-link" aria-haspopup="dialog">查看本天神仙卡 →</button>
         <div class="rail"><div class="group"><a class="link" href="art/01.png" target="_blank" rel="noopener" id="raw">原画 ↗</a><a class="link" href="UHD/01.png" target="_blank" rel="noopener" id="uhd">无字 4K ↗</a></div><button class="jump" id="jump">从此镜播放</button></div>
       </figcaption>
     </figure>
     <nav aria-label="镜头目录" class="grid" id="grid"></nav>
+  </div>
+</dialog>
+<dialog id="sky" aria-labelledby="sky-heading">
+  <div class="head rail">
+    <div class="group"><h2 id="sky-heading">诸天神仙录</h2><span id="sky-count" aria-live="polite"></span></div>
+    <button id="sky-close" aria-label="关闭神仙录" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div id="sky-library">
+    <div class="sky-tools">
+      <div id="sky-directions" role="group" aria-label="按方位浏览"></div>
+      <select id="sky-gate" aria-label="选择天境"></select>
+      <input id="sky-search" type="search" placeholder="搜神仙、天境、信物" aria-label="搜索神仙、天境或信物">
+    </div>
+    <div id="sky-place" hidden>
+      <button id="sky-prev" aria-label="上一天境">←</button>
+      <div><h3 id="sky-place-name"></h3><button class="sky-link" id="sky-watch"></button></div>
+      <button id="sky-next" aria-label="下一天境">→</button>
+    </div>
+    <div class="sky-grid" id="sky-results"></div>
+    <div id="sky-empty" hidden>没有找到对应的神仙。<button class="sky-link" id="sky-reset">查看全部</button></div>
+    <p class="sky-note">四方天帝名见<a href="research/三十三天.md" target="_blank" rel="noopener">《度人经》</a>，离恨天取自《西游记》第五回。其余入驻安排、画像和小传为影片创作。</p>
+  </div>
+  <div id="sky-detail" hidden>
+    <div class="sky-pager">
+      <button id="sky-back">← 返回名录</button>
+      <div class="group"><button id="sky-earlier" aria-label="上一张神仙卡">←</button><button id="sky-later" aria-label="下一张神仙卡">→</button></div>
+    </div>
+    <div class="sky-profile">
+      <div id="sky-image"></div>
+      <div class="sky-copy">
+        <button id="sky-home" class="sky-link"></button>
+        <h3 id="sky-name"></h3>
+        <div id="sky-token"></div>
+        <p id="sky-story"></p>
+        <div id="sky-peers" class="group"></div>
+        <div class="sky-actions"><button class="jump" id="sky-play"></button><button id="sky-save" hidden>保存神仙卡</button></div>
+        <p class="sky-note" id="sky-origin"></p>
+      </div>
+    </div>
   </div>
 </dialog>
 <script src="src/cut.js"></script>
@@ -276,6 +324,7 @@ function display(t){
  active=at;
  $("current").textContent=pad(at+1)+" / "+names.length;
  $("name").textContent=legend(at);
+ $("sky-now").title=cut[at].gate ? "查看"+cut[at].gate+"的神仙卡" : "查看全部神仙卡";
  chapterButtons.forEach((button,j)=>{
   if(at>=chapters[j][0]&&at<(chapters[j+1]?.[0]??names.length))button.setAttribute("aria-current","step");
   else button.removeAttribute("aria-current");
@@ -347,6 +396,7 @@ function choose(i,fromList=false){
  $("uhd").href=online?"stills/"+id+".webp":"UHD/"+id+".png";
  $("caption").textContent=legend(selected);
  $("desc").textContent=notes[selected];
+ $("sky-scene").textContent=cut[selected].gate?"查看本天神仙卡 →":"查看全部神仙卡 →";
  $("jump").textContent=stamp(starts[selected])+"　从此镜播放";
  tiles.forEach((b,j)=>{if(j===selected)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
  if(matchMedia("(max-width:830px)").matches){if(fromList||book.scrollTop)book.scrollTop=0}
@@ -372,12 +422,13 @@ book.onclose=()=>{if(resume)play();resume=false};
 book.onclick=e=>{if(e.target===book&&e.clientX>=0){const r=book.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)book.close()}};
 $("jump").onclick=()=>{resume=false;book.close();jump(selected);film.scrollIntoView({block:"nearest"})};
 document.addEventListener("keydown",e=>{
+ if($("sky").open)return;
  if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.defaultPrevented)return;
  const direction=e.key==="ArrowLeft"?-1:e.key==="ArrowRight"?1:0;
  if(book.open){if(direction){e.preventDefault();choose(selected+direction)}return}
  if(e.target===film&&document.fullscreenElement)return;
  if(direction){e.preventDefault();jump(at+direction,!film.paused);return}
- if(e.code==="Space"&&!e.target.closest("a,#sound")){e.preventDefault();film.paused?play():film.pause()}
+ if(e.code==="Space"&&!e.target.closest("a,#sound,#sky-now,#immortals button")){e.preventDefault();film.paused?play():film.pause()}
  if(e.key.toLowerCase()==="f"&&!e.repeat){
   if(film.requestFullscreen)film.requestFullscreen().catch(()=>{});
   else if(film.webkitEnterFullscreen)film.webkitEnterFullscreen();
@@ -388,7 +439,7 @@ film.addEventListener("click",()=>{if(!film.controls)startFilm()});
 display(0);
 if(online){
  if(film.error)playbackError();
- else if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!navigator.connection?.saveData){
+ else if(location.hash!=="#immortals"&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!navigator.connection?.saveData){
   film.muted=true;
   const token=generation;
   film.play().catch(e=>{
@@ -400,5 +451,8 @@ if(online){
  }
 }
 </script>
+<script src="src/emperors.js"></script>
+<script src="src/residents.js"></script>
+<script src="immortals/cards.js"></script>
 </body>
 </html>
